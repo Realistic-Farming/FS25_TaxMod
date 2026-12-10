@@ -1,7 +1,7 @@
 # Repository Traffic Dashboard
 
-**Last updated:** 2026-12-08T00:18:44Z
-**Days tracked:** 183 | **Download snapshots:** 729 (hourly)
+**Last updated:** 2026-12-10T00:33:13Z
+**Days tracked:** 184 | **Download snapshots:** 731 (hourly)
 
 ---
 
@@ -12,7 +12,7 @@
 | Metric | 14-Day Total | Unique |
 |--------|-------------|--------|
 | Page Views | 41 | 31 |
-| Git Clones | 177 | 86 |
+| Git Clones | 164 | 80 |
 
 > **Engagement:** 1.3 pages per visitor (14-day avg)
 
@@ -30,9 +30,9 @@
 
 ![Conversion](charts/conversion.png)
 
-> **14-day conversion:** 745 of 31 visitors cloned or downloaded (**2403.2%**)
+> **14-day conversion:** 741 of 31 visitors cloned or downloaded (**2390.3%**)
 >
-> Unique cloners: 86 | Release downloads: 659
+> Unique cloners: 80 | Release downloads: 661
 
 ---
 
@@ -42,9 +42,9 @@
 
 | Channel | Count |
 |---------|-------|
-| Zip Downloads | 659 |
-| Git Clones (14-day) | 177 |
-| **Total Acquisitions** | **836** |
+| Zip Downloads | 661 |
+| Git Clones (14-day) | 164 |
+| **Total Acquisitions** | **825** |
 
 ---
 
@@ -54,7 +54,7 @@
 
 | Source | Views | Unique |
 |--------|-------|--------|
-| github.com | 17 | 16 |
+| github.com | 18 | 16 |
 | Bing | 3 | 2 |
 | Google | 2 | 2 |
 | DuckDuckGo | 1 | 1 |
@@ -77,8 +77,8 @@
 
 | Page | Views | Unique |
 |------|-------|--------|
-| `/Realistic-Farming/FS25_TaxMod` | 28 | 26 |
-| `/Realistic-Farming/FS25_TaxMod/releases` | 6 | 6 |
+| `/Realistic-Farming/FS25_TaxMod` | 27 | 24 |
+| `/Realistic-Farming/FS25_TaxMod/releases` | 7 | 7 |
 | `/Realistic-Farming/FS25_TaxMod/releases/tag/v1.2.0.0` | 5 | 4 |
 | `/Realistic-Farming/FS25_TaxMod/issues/18` | 1 | 1 |
 | `/Realistic-Farming/FS25_TaxMod/tree/main/src` | 1 | 1 |
