@@ -62,3 +62,9 @@
 
 - [x] `modDesc.xml`: TM_TOGGLE_HUD on Right Shift + X, TM_HUD_DRAG on Right Ctrl + X.
 - [~] In game (owed): TESTING row 541.
+
+## 2026-12-10: the daily tax rate scales with days per month (proposal #75)
+
+- [x] `main.lua`: `REFERENCE_DAYS_PER_PERIOD` (15), `LEVEL_PER_REFERENCE_DAY` (1/15), `getCalendarFactor`, `getDailyAccrualRate`; used by `applyDailyTax` and `getLoanTaxProjection`. The two older bars now set days per month to 1 so their numbers keep their meaning.
+- [~] Owed: in-game check; decision 1 on #75 (level), 3 (rate labels on the HUD, Esc page and console).
+- [ ] Known gaps: a save mid-year holds charges at the old scale until March; no catch-up for skipped days; cash parking around the daily sample.
