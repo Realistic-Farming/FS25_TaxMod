@@ -69,3 +69,10 @@
 
 - [x] Toggle Tax HUD is bound to Right Shift + X and Tax HUD edit mode (TM_HUD_DRAG) to Right Ctrl + X; both were unbound. Three rf_live_key_* strings are added with no reader in this mod. (Wizard's #70, merged at 5b6bb445 on 2026-10-13, one PR of his keyboard-defaults wave.)
 - The in-game check is TESTING row 541. Docs by Fred's catch-up (R-51), on Tyson's word of 2026-10-14.
+
+## 2026-12-10: the daily tax rate scales with days per month (proposal #75)
+
+- [x] A game year taxes the same at 1, 3, 15 and 28 days per month. Each day's charge is the daily rate divided by days per month (the suite reference month of 15 days times a level constant of 1/15 that keeps what a default save pays). Medium/Medium was 1.2%, 3.6%, 18% and 33.6% of average cash a year at 1, 3, 15 and 28 days; it is 1.2% at every setting.
+- [x] Days per month is read from the game's environment at the charge, not from Time Guard's cached copy. Without Time Guard nothing changes.
+- [x] Tests: `TX-A2-clock_contract_test.lua`, 25 rows; 5 fail on `development` and the file stops at the first missing hook. Battery `tools/test/mutate_tx_a2_clock.py`, 16 of 16.
+- [~] Not proved: in game. The yearly level and the HUD and Esc rate labels are open decisions on #75.
