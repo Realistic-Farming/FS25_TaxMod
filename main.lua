@@ -123,6 +123,53 @@ local function getTaxRate()
     return base * _spineScale(FS25TaxMod.SPINE_DAILY_TAX)
 end
 
+-- Clock contract (suite theme 1): the daily rate is stated for a reference month of
+-- REFERENCE_DAYS_PER_PERIOD days (the suite's 15, Time Guard #11). The accumulator takes
+-- one daily charge per game day and a game year is always 12 months of daysPerPeriod
+-- days, so an unscaled daily rate makes the yearly total grow with the month length.
+-- Each day's rate is scaled by REFERENCE_DAYS_PER_PERIOD / daysPerPeriod (times the level
+-- constant below), which gives every game year the same total at any setting. daysPerPeriod is read live from the
+-- game's environment at the moment of the charge (the engine changes it at a season
+-- start in the middle of a session); Time Guard's cached copy is not used for the day
+-- count. Time Guard is read only to check that it shares the reference (warned once).
+FS25TaxMod.REFERENCE_DAYS_PER_PERIOD = 15
+-- The daily rates (1/2/3%) were tuned as one charge per game day. Taking them as the rate
+-- for ONE game day of the 15 day reference month would make a default save (1 day per
+-- month) pay 15 times more than today. LEVEL_PER_REFERENCE_DAY keeps what a default save
+-- pays (1/15 of the stated rate per reference day) and changes only how it scales with the
+-- month length. The yearly level is the economy baseline's decision (not made here).
+FS25TaxMod.LEVEL_PER_REFERENCE_DAY = 1 / 15
+
+local _warnedUnreadable, _warnedReference = false, false
+local function getCalendarFactor()
+    local ref = FS25TaxMod.REFERENCE_DAYS_PER_PERIOD
+    local tg = (g_currentMission ~= nil and g_currentMission.timeGuard) or g_timeGuard
+    if tg ~= nil and not _warnedReference then
+        local ok, tgRef = pcall(function() return tg.REFERENCE_DAYS_PER_PERIOD end)
+        if ok and type(tgRef) == "number" and tgRef ~= ref then
+            _warnedReference = true
+            print(string.format("[%s] Time Guard reference month is %s days, this mod uses %d", modName, tostring(tgRef), ref))
+        end
+    end
+    local env = g_currentMission ~= nil and g_currentMission.environment or nil
+    local d = env ~= nil and tonumber(env.daysPerPeriod) or nil
+    if d == nil or d ~= d or d < 1 or d == math.huge then
+        if not _warnedUnreadable then
+            _warnedUnreadable = true
+            print(string.format("[%s] daysPerPeriod unreadable, daily tax is not scaled", modName))
+        end
+        return 1
+    end
+    return FS25TaxMod.LEVEL_PER_REFERENCE_DAY * ref / d
+end
+FS25TaxMod._getCalendarFactor = getCalendarFactor
+
+--- The rate charged on one game day: the nominal daily rate scaled by the calendar factor.
+local function getDailyAccrualRate()
+    return getTaxRate() * getCalendarFactor()
+end
+FS25TaxMod._getDailyAccrualRate = getDailyAccrualRate
+
 local function getAnnualTaxRate()
     return (settings.annualTaxRate or 0.05) * _spineScale(FS25TaxMod.SPINE_ANNUAL_TAX)
 end
@@ -186,6 +233,21 @@ local function _periodMonth(period)
     return _periodMonthMap[period]
 end
 FS25TaxMod._periodMonth = _periodMonth  -- exposed for the contract test
+
+--- The calendar month (1-12) of the current game date, or nil when it is unknown (no
+--- environment, or the month map is unavailable). The engine has no env.currentMonth, so
+--- every display and record reads the month through the period map above.
+local function getCalendarMonth()
+    local env = g_currentMission ~= nil and g_currentMission.environment or nil
+    if env == nil then return nil end
+    return _periodMonth(env.currentPeriod)
+end
+FS25TaxMod.getCalendarMonth = getCalendarMonth
+
+-- The rates as the charge uses them (Economy dial applied). Displays and estimates read
+-- these, never the raw settings.
+FS25TaxMod.getTaxRate = getTaxRate
+FS25TaxMod.getAnnualTaxRate = getAnnualTaxRate
 
 -- Real farm ids only (reject spectator / guided tour / invalid). Same shape as DairyCore F75.
 local function _isRealFarmId(farmId)
@@ -597,7 +659,7 @@ local function applyDailyTax()
     for _, farmId in ipairs(farmIds) do
         local farm = g_farmManager and g_farmManager:getFarmById(farmId)
         if farm ~= nil and farm.money ~= nil and farm.money >= settings.minimumBalance then
-            local taxAmount = math.floor(farm.money * getTaxRate())
+            local taxAmount = math.floor(farm.money * getDailyAccrualRate())
             if taxAmount > 0 then
                 local ft = _ensureFarmTax(farmId)
                 ft.taxesAccumulatedAnnual = (ft.taxesAccumulatedAnnual or 0) + taxAmount
@@ -610,7 +672,7 @@ local function applyDailyTax()
                     stats.daysTaxed = (stats.daysTaxed or 0) + 1
                     if taxHUD then
                         local env = g_currentMission.environment
-                        taxHUD:recordTax(taxAmount, env and env.currentDay or 0, env and env.currentMonth or 0, false)
+                        taxHUD:recordTax(taxAmount, env and env.currentDay or 0, getCalendarMonth() or 0, false)
                     end
                     if settings.showNotification then
                         g_currentMission:addIngameNotification({1.0, 0.5, 0.0, 1.0},
@@ -787,7 +849,7 @@ function FS25TaxMod.getLoanTaxProjection(farmId, scenario)
         end
     end
 
-    local dailyRate  = getTaxRate()
+    local dailyRate  = getDailyAccrualRate()
     local annualRate = getAnnualTaxRate()
     local minBalance = settings.minimumBalance or 0
     local futureAccrual = false
@@ -861,7 +923,7 @@ local function taxAdvisory()
     end
     if accrued <= 0 then return end
 
-    local estimatedTax = math.floor(accrued * settings.annualTaxRate)
+    local estimatedTax = math.floor(accrued * getAnnualTaxRate())
     local farm = (_isRealFarmId(localFarmId) and g_farmManager) and g_farmManager:getFarmById(localFarmId) or nil
     local balance = farm and farm.money or 0
     local pctOfBalance = balance > 0 and math.floor((estimatedTax / balance) * 100) or 0
@@ -872,7 +934,7 @@ local function taxAdvisory()
                 formatMoney(estimatedTax), pctOfBalance, formatMoney(accrued)))
     end
     log(string.format("Tax Advisory: Accumulated %s | Annual rate %.0f%% | Est. payment %s (%d%% of balance)",
-        formatMoney(accrued), settings.annualTaxRate * 100,
+        formatMoney(accrued), getAnnualTaxRate() * 100,
         formatMoney(estimatedTax), pctOfBalance), 1)
 end
 
@@ -1001,7 +1063,7 @@ function FS25TaxMod.recordExpense(a, b, c, d)
         amount = amount,
         label  = label,
         day    = env and env.currentDay   or 0,
-        month  = env and env.currentMonth or 0,
+        month  = getCalendarMonth() or 0,
     })
     while #farmLedger.entries > LEDGER_MAX_ENTRIES do
         table.remove(farmLedger.entries)
@@ -1044,7 +1106,7 @@ function FS25TaxMod:consoleTaxStatus()
     print("HUD:             " .. tostring(settings.showHUD))
     if g_currentMission and g_currentMission.environment then
         print("Current Day:     " .. (g_currentMission.environment.currentDay or "?"))
-        print("Current Month:   " .. (g_currentMission.environment.currentMonth or "?"))
+        print("Current Month:   " .. (getCalendarMonth() or "?"))
     end
     if settings.showStatistics then self:consoleTaxStatistics() end
 end

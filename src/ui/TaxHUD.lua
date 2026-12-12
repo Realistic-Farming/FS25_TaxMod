@@ -526,8 +526,14 @@ function TaxHUD:drawPanel()
 
     -- ── Rate | Return% ────────────────────────────────────
     local TAX_RATE_VALUES = { low = 0.01, medium = 0.02, high = 0.03 }
-    local rateVal = (TAX_RATE_VALUES[settings.taxRate] or 0.02) * 100
-    local rateLabel = string.format("Rate: %s (%.0f%%)", settings.taxRate, rateVal)
+    -- The rates as the charge uses them (Economy dial applied); the raw settings only when
+    -- the mod table has no getters.
+    local dailyRate = (taxMod.getTaxRate ~= nil and taxMod.getTaxRate())
+        or (TAX_RATE_VALUES[settings.taxRate] or 0.02)
+    local annualRate = (taxMod.getAnnualTaxRate ~= nil and taxMod.getAnnualTaxRate())
+        or (settings.annualTaxRate or 0.05)
+    local rateVal = math.floor(dailyRate * 1000 + 0.5) / 10
+    local rateLabel = string.format("Rate: %s (%g%%)", settings.taxRate, rateVal)
 
     setTextAlignment(RenderText.ALIGN_LEFT)
     setTextColor(self.COLORS.RATE[1], self.COLORS.RATE[2], self.COLORS.RATE[3], self.COLORS.RATE[4])
@@ -535,7 +541,7 @@ function TaxHUD:drawPanel()
 
     setTextAlignment(RenderText.ALIGN_RIGHT)
     setTextColor(self.COLORS.AMOUNT_POS[1], self.COLORS.AMOUNT_POS[2], self.COLORS.AMOUNT_POS[3], self.COLORS.AMOUNT_POS[4])
-    renderText(x + w, cy - tsNormal, tsNormal, TaxHUD.formatAnnualRate(taxMod.settings.annualTaxRate)) -- Display annual rate
+    renderText(x + w, cy - tsNormal, tsNormal, TaxHUD.formatAnnualRate(annualRate)) -- Display annual rate
     cy = cy - lh
 
     -- ── Min balance ───────────────────────────────────────
@@ -556,7 +562,7 @@ function TaxHUD:drawPanel()
     cy = cy - lh
 
     -- ── Projected annual payment ──────────────────────────
-    local projectedTax = math.floor((stats.taxesAccumulatedAnnual or 0) * (settings.annualTaxRate or 0.05))
+    local projectedTax = math.floor((stats.taxesAccumulatedAnnual or 0) * annualRate)
     setTextAlignment(RenderText.ALIGN_LEFT)
     setTextColor(self.COLORS.LABEL[1], self.COLORS.LABEL[2], self.COLORS.LABEL[3], self.COLORS.LABEL[4])
     renderText(x, cy - tsSmall, tsSmall, "Est. March payment:")
@@ -566,8 +572,7 @@ function TaxHUD:drawPanel()
     cy = cy - lh
 
     -- ── Next tax event countdown ───────────────────────────
-    local env = g_currentMission and g_currentMission.environment
-    local currentMonth = env and env.currentMonth or 1
+    local currentMonth = taxMod.getCalendarMonth ~= nil and taxMod.getCalendarMonth() or nil
     local advisoryMonth = (taxMod.stats and taxMod.stats.taxAdvisoryMonth) or 12
     local returnMonth   = (taxMod.stats and taxMod.stats.taxReturnMonth)   or 3
     local function monthsUntil(target, current)
@@ -575,14 +580,19 @@ function TaxHUD:drawPanel()
         if d <= 0 then d = d + 12 end
         return d
     end
-    local mToAdvisory = monthsUntil(advisoryMonth, currentMonth)
-    local mToPayment  = monthsUntil(returnMonth,   currentMonth)
     local nextLabel, nextVal, nextColor
-    if mToPayment <= mToAdvisory then
+    if currentMonth == nil then
+        -- Month unknown (no month map): show a dash, never a count from a guessed month.
+        nextLabel = "Next: Tax payment"
+        nextVal   = "-"
+        nextColor = self.COLORS.DIM
+    elseif monthsUntil(returnMonth, currentMonth) <= monthsUntil(advisoryMonth, currentMonth) then
+        local mToPayment = monthsUntil(returnMonth, currentMonth)
         nextLabel = "Next: Tax payment"
         nextVal   = mToPayment == 1 and "Next month!" or (mToPayment .. " months")
         nextColor = self.COLORS.AMOUNT_NEG
     else
+        local mToAdvisory = monthsUntil(advisoryMonth, currentMonth)
         nextLabel = "Next: Advisory"
         nextVal   = mToAdvisory == 1 and "Next month!" or (mToAdvisory .. " months")
         nextColor = self.COLORS.NEXT_ADV
