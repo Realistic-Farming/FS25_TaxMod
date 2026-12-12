@@ -68,3 +68,9 @@
 - [x] `main.lua`: `REFERENCE_DAYS_PER_PERIOD` (15), `LEVEL_PER_REFERENCE_DAY` (1/15), `getCalendarFactor`, `getDailyAccrualRate`; used by `applyDailyTax` and `getLoanTaxProjection`. The two older bars now set days per month to 1 so their numbers keep their meaning.
 - [~] Owed: in-game check; decision 1 on #75 (level), 3 (rate labels on the HUD, Esc page and console).
 - [ ] Known gaps: a save mid-year holds charges at the old scale until March; no catch-up for skipped days; cash parking around the daily sample.
+
+## 2026-12-12: the HUD, Esc page and advisory read the real month and the scaled rates (audit TX-T2, TX-T3)
+
+- [x] `main.lua`: `getCalendarMonth()` (period map, nil when unknown), exported with `getTaxRate` and `getAnnualTaxRate`. The advisory, HUD record, ledger entry and console status use them. `TaxNetworkSyncBridge.lua` stamps the client HUD record with it. `TaxHUD.lua` and `TaxRfPdaGuest.lua` read the month and the rates through them.
+- [~] Owed: in-game check; multiplayer client display without NetworkSync still shows the unscaled dial (only the server profile carries it).
+- [ ] Known gaps: records with an unknown month store 0 and the ledger print shows it as M0; the console and advisory log print rates unrounded; the daily rate label shows the nominal rate times the dial, not the per-day calendar factor (decision 3 on #75).

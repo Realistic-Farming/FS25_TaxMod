@@ -76,3 +76,10 @@
 - [x] Days per month is read from the game's environment at the charge, not from Time Guard's cached copy. Without Time Guard nothing changes.
 - [x] Tests: `TX-A2-clock_contract_test.lua`, 25 rows; 5 fail on `development` and the file stops at the first missing hook. Battery `tools/test/mutate_tx_a2_clock.py`, 16 of 16.
 - [~] Not proved: in game. The yearly level and the HUD and Esc rate labels are open decisions on #75.
+
+## 2026-12-12: the HUD, Esc page and advisory read the real month and the scaled rates (audit TX-T2, TX-T3)
+
+- [x] The "Next: Tax payment" and "Next: Advisory" countdown on the HUD and the Esc page counts from the real calendar month (it counted from January all year). When the month is unknown it shows a dash. HUD records, ledger entries and the console status carry the same month.
+- [x] The December advisory, the HUD and Esc page March estimates, and the rate lines read the rates the charge uses (Economy dial applied). The estimates matched the charge only at the Standard dial.
+- [x] Tests: `TX-T2T3-month_and_dial_reads_test.lua`, 90 rows; 73 fail on the base. Battery `tools/test/mutate_tx_t2t3.py`, 24 of 24.
+- [~] Not proved: in game see the pull request.

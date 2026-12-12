@@ -234,6 +234,21 @@ local function _periodMonth(period)
 end
 FS25TaxMod._periodMonth = _periodMonth  -- exposed for the contract test
 
+--- The calendar month (1-12) of the current game date, or nil when it is unknown (no
+--- environment, or the month map is unavailable). The engine has no env.currentMonth, so
+--- every display and record reads the month through the period map above.
+local function getCalendarMonth()
+    local env = g_currentMission ~= nil and g_currentMission.environment or nil
+    if env == nil then return nil end
+    return _periodMonth(env.currentPeriod)
+end
+FS25TaxMod.getCalendarMonth = getCalendarMonth
+
+-- The rates as the charge uses them (Economy dial applied). Displays and estimates read
+-- these, never the raw settings.
+FS25TaxMod.getTaxRate = getTaxRate
+FS25TaxMod.getAnnualTaxRate = getAnnualTaxRate
+
 -- Real farm ids only (reject spectator / guided tour / invalid). Same shape as DairyCore F75.
 local function _isRealFarmId(farmId)
     if type(farmId) ~= "number" or farmId <= 0 then return false end
@@ -657,7 +672,7 @@ local function applyDailyTax()
                     stats.daysTaxed = (stats.daysTaxed or 0) + 1
                     if taxHUD then
                         local env = g_currentMission.environment
-                        taxHUD:recordTax(taxAmount, env and env.currentDay or 0, env and env.currentMonth or 0, false)
+                        taxHUD:recordTax(taxAmount, env and env.currentDay or 0, getCalendarMonth() or 0, false)
                     end
                     if settings.showNotification then
                         g_currentMission:addIngameNotification({1.0, 0.5, 0.0, 1.0},
@@ -908,7 +923,7 @@ local function taxAdvisory()
     end
     if accrued <= 0 then return end
 
-    local estimatedTax = math.floor(accrued * settings.annualTaxRate)
+    local estimatedTax = math.floor(accrued * getAnnualTaxRate())
     local farm = (_isRealFarmId(localFarmId) and g_farmManager) and g_farmManager:getFarmById(localFarmId) or nil
     local balance = farm and farm.money or 0
     local pctOfBalance = balance > 0 and math.floor((estimatedTax / balance) * 100) or 0
@@ -919,7 +934,7 @@ local function taxAdvisory()
                 formatMoney(estimatedTax), pctOfBalance, formatMoney(accrued)))
     end
     log(string.format("Tax Advisory: Accumulated %s | Annual rate %.0f%% | Est. payment %s (%d%% of balance)",
-        formatMoney(accrued), settings.annualTaxRate * 100,
+        formatMoney(accrued), getAnnualTaxRate() * 100,
         formatMoney(estimatedTax), pctOfBalance), 1)
 end
 
@@ -1048,7 +1063,7 @@ function FS25TaxMod.recordExpense(a, b, c, d)
         amount = amount,
         label  = label,
         day    = env and env.currentDay   or 0,
-        month  = env and env.currentMonth or 0,
+        month  = getCalendarMonth() or 0,
     })
     while #farmLedger.entries > LEDGER_MAX_ENTRIES do
         table.remove(farmLedger.entries)
@@ -1091,7 +1106,7 @@ function FS25TaxMod:consoleTaxStatus()
     print("HUD:             " .. tostring(settings.showHUD))
     if g_currentMission and g_currentMission.environment then
         print("Current Day:     " .. (g_currentMission.environment.currentDay or "?"))
-        print("Current Month:   " .. (g_currentMission.environment.currentMonth or "?"))
+        print("Current Month:   " .. (getCalendarMonth() or "?"))
     end
     if settings.showStatistics then self:consoleTaxStatistics() end
 end
