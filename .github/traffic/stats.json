@@ -33219,21 +33219,21 @@
     "watchers": 2
   },
   {
-    "timestamp": "2026-12-18T06:10:15Z",
+    "timestamp": "2026-12-18T18:36:25Z",
     "date": "2026-12-18",
     "views": {
-      "count": 38,
-      "uniques": 30
+      "count": 42,
+      "uniques": 34
     },
     "clones": {
-      "count": 243,
-      "uniques": 97
+      "count": 245,
+      "uniques": 96
     },
     "referrers": [
       {
         "referrer": "github.com",
-        "count": 19,
-        "uniques": 18
+        "count": 21,
+        "uniques": 20
       },
       {
         "referrer": "Google",
@@ -33250,14 +33250,14 @@
       {
         "path": "/Realistic-Farming/FS25_TaxMod",
         "title": "Overview",
-        "count": 30,
-        "uniques": 26
+        "count": 32,
+        "uniques": 28
       },
       {
         "path": "/Realistic-Farming/FS25_TaxMod/releases",
         "title": "/releases",
-        "count": 4,
-        "uniques": 4
+        "count": 6,
+        "uniques": 6
       },
       {
         "path": "/Realistic-Farming/FS25_TaxMod/releases/tag/v1.2.0.0",
@@ -33270,7 +33270,7 @@
       {
         "assets": [
           {
-            "downloads": 156,
+            "downloads": 159,
             "name": "FS25_TaxMod.zip"
           }
         ],
@@ -33389,7 +33389,7 @@
         "tag": "v1.0.0.0"
       }
     ],
-    "stars": 11,
+    "stars": 12,
     "forks": 3,
     "watchers": 2
   }
