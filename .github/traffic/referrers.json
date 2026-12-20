@@ -4487,5 +4487,17 @@
       "count": 8,
       "uniques": 6
     }
+  ],
+  "2026-12-20": [
+    {
+      "referrer": "github.com",
+      "count": 25,
+      "uniques": 22
+    },
+    {
+      "referrer": "Google",
+      "count": 8,
+      "uniques": 6
+    }
   ]
 }
