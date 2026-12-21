@@ -33734,21 +33734,21 @@
     "watchers": 2
   },
   {
-    "timestamp": "2026-12-21T00:07:43Z",
+    "timestamp": "2026-12-21T06:48:37Z",
     "date": "2026-12-21",
     "views": {
-      "count": 59,
-      "uniques": 39
+      "count": 72,
+      "uniques": 48
     },
     "clones": {
-      "count": 241,
-      "uniques": 93
+      "count": 267,
+      "uniques": 104
     },
     "referrers": [
       {
         "referrer": "github.com",
-        "count": 27,
-        "uniques": 22
+        "count": 33,
+        "uniques": 26
       },
       {
         "referrer": "Google",
@@ -33757,28 +33757,34 @@
       },
       {
         "referrer": "realisticfarming.com",
-        "count": 1,
-        "uniques": 1
+        "count": 3,
+        "uniques": 3
       }
     ],
     "popular_paths": [
       {
         "path": "/Realistic-Farming/FS25_TaxMod",
         "title": "Overview",
-        "count": 43,
-        "uniques": 32
+        "count": 50,
+        "uniques": 37
       },
       {
         "path": "/Realistic-Farming/FS25_TaxMod/releases/tag/v1.2.0.0",
         "title": "/releases/tag/v1.2.0.0",
-        "count": 9,
-        "uniques": 8
+        "count": 11,
+        "uniques": 10
       },
       {
         "path": "/Realistic-Farming/FS25_TaxMod/releases",
         "title": "/releases",
-        "count": 7,
-        "uniques": 7
+        "count": 10,
+        "uniques": 10
+      },
+      {
+        "path": "/Realistic-Farming/FS25_TaxMod/branches",
+        "title": "/branches",
+        "count": 1,
+        "uniques": 1
       }
     ],
     "releases": [
