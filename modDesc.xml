@@ -22,7 +22,7 @@ Adds realistic tax system to your farm.
 Features:
 • Daily tax deductions based on farm balance
 • Monthly tax returns (percentage of taxes paid)
-• Three tax rate levels: Low (1%), Medium (2%), High (3%)
+• Three monthly tax rate levels: Low (1%), Medium (2%), High (3%)
 • Configurable minimum balance threshold
 • Tax history and statistics tracking
 • Professional in-game notifications
@@ -38,7 +38,7 @@ Fügt ein realistisches Steuersystem zu Ihrer Farm hinzu.
 Funktionen:
 • Tägliche Steuerabzüge basierend auf dem Farmguthaben
 • Monatliche Steuerrückzahlungen (Prozentsatz der gezahlten Steuern)
-• Drei Steuersatzstufen: Niedrig (1%), Mittel (2%), Hoch (3%)
+• Drei monatliche Steuersatzstufen: Niedrig (1%), Mittel (2%), Hoch (3%)
 • Konfigurierbare Mindestguthabenschwelle
 • Steuerverlauf und Statistikverfolgung
 • Professionelle In-Game-Benachrichtigungen
@@ -54,7 +54,7 @@ Ajoute un système de taxes réaliste à votre ferme.
 Fonctionnalités :
 • Déductions fiscales quotidiennes basées sur le solde de la ferme
 • Remboursements d'impôts mensuels (pourcentage des taxes payées)
-• Trois niveaux de taux d'imposition : Faible (1%), Moyen (2%), Élevé (3%)
+• Trois niveaux de taux d'imposition mensuel : Faible (1%), Moyen (2%), Élevé (3%)
 • Seuil de solde minimum configurable
 • Suivi de l'historique et des statistiques fiscales
 • Notifications professionnelles en jeu
@@ -70,7 +70,7 @@ Añade un sistema de impuestos realista a tu granja.
 Características:
 • Deducciones fiscales diarias basadas en el saldo de la granja
 • Devoluciones de impuestos mensuales (porcentaje de impuestos pagados)
-• Tres niveles de tasa impositiva: Baja (1%), Media (2%), Alta (3%)
+• Tres niveles de tasa impositiva mensual: Baja (1%), Media (2%), Alta (3%)
 • Umbral de saldo mínimo configurable
 • Seguimiento de historial y estadísticas fiscales
 • Notificaciones profesionales en el juego
@@ -86,7 +86,7 @@ Aggiunge un sistema fiscale realistico alla tua fattoria.
 Caratteristiche:
 • Detrazioni fiscali giornaliere basate sul saldo della fattoria
 • Restituzioni fiscali mensili (percentuale delle tasse pagate)
-• Tre livelli di aliquota fiscale: Bassa (1%), Media (2%), Alta (3%)
+• Tre livelli di aliquota fiscale mensile: Bassa (1%), Media (2%), Alta (3%)
 • Soglia di saldo minimo configurabile
 • Monitoraggio della cronologia e delle statistiche fiscali
 • Notifiche professionali in gioco
@@ -102,7 +102,7 @@ Dodaje realistyczny system podatkowy do Twojej farmy.
 Funkcje:
 • Codzienne odliczenia podatkowe na podstawie salda farmy
 • Miesięczne zwroty podatków (procent zapłaconych podatków)
-• Trzy poziomy stawek podatkowych: Niski (1%), Średni (2%), Wysoki (3%)
+• Trzy poziomy miesięcznych stawek podatkowych: Niski (1%), Średni (2%), Wysoki (3%)
 • Konfigurowalny próg minimalnego salda
 • Śledzenie historii i statystyk podatkowych
 • Profesjonalne powiadomienia w grze
@@ -199,18 +199,18 @@ Funkcje:
             <da><![CDATA[Skattesats]]></da>
         </text>
         <text name="tm_taxrate_long">
-            <en><![CDATA[Daily tax rate applied to your farm balance: Low=1%, Medium=2%, High=3%]]></en>
-            <de><![CDATA[Täglicher Steuersatz auf Ihr Farmguthaben: Niedrig=1%, Mittel=2%, Hoch=3%]]></de>
-            <fr><![CDATA[Taux d'imposition quotidien appliqué à votre solde: Faible=1%, Moyen=2%, Élevé=3%]]></fr>
-            <es><![CDATA[Tasa impositiva diaria sobre el saldo de tu granja: Baja=1%, Media=2%, Alta=3%]]></es>
-            <it><![CDATA[Aliquota fiscale giornaliera sul saldo della fattoria: Bassa=1%, Media=2%, Alta=3%]]></it>
-            <pl><![CDATA[Dzienna stawka podatkowa od salda farmy: Niska=1%, Średnia=2%, Wysoka=3%]]></pl>
-            <uk><![CDATA[Щоденна ставка податку від балансу ферми: Низька=1%, Середня=2%, Висока=3%]]></uk>
+            <en><![CDATA[Monthly tax rate on your farm balance, added to the bill a little each day: Low=1%, Medium=2%, High=3%]]></en>
+            <de><![CDATA[Monatlicher Steuersatz auf Ihr Farmguthaben, jeden Tag anteilig zur Steuerrechnung addiert: Niedrig=1%, Mittel=2%, Hoch=3%]]></de>
+            <fr><![CDATA[Taux d'imposition mensuel sur votre solde, ajouté un peu chaque jour à la facture: Faible=1%, Moyen=2%, Élevé=3%]]></fr>
+            <es><![CDATA[Tasa impositiva mensual sobre el saldo de tu granja, sumada poco a poco cada día a la factura: Baja=1%, Media=2%, Alta=3%]]></es>
+            <it><![CDATA[Aliquota fiscale mensile sul saldo della fattoria, aggiunta un po' ogni giorno al conto: Bassa=1%, Media=2%, Alta=3%]]></it>
+            <pl><![CDATA[Miesięczna stawka podatkowa od salda farmy, doliczana po trochu każdego dnia do rachunku: Niska=1%, Średnia=2%, Wysoka=3%]]></pl>
+            <uk><![CDATA[Місячна ставка податку від балансу ферми, що щодня потроху додається до рахунку: Низька=1%, Середня=2%, Висока=3%]]></uk>
         
-            <cz>[EN] <![CDATA[Daily tax rate applied to your farm balance: Low=1%, Medium=2%, High=3%]]></cz>
-            <br>[EN] <![CDATA[Daily tax rate applied to your farm balance: Low=1%, Medium=2%, High=3%]]></br>
-            <ru>[EN] <![CDATA[Daily tax rate applied to your farm balance: Low=1%, Medium=2%, High=3%]]></ru>
-            <da><![CDATA[Daglig skattesats anvendt på din gårds saldo: Lav=1 %, Mellem=2 %, Høj=3 %]]></da>
+            <cz>[EN] <![CDATA[Monthly tax rate on your farm balance, added to the bill a little each day: Low=1%, Medium=2%, High=3%]]></cz>
+            <br>[EN] <![CDATA[Monthly tax rate on your farm balance, added to the bill a little each day: Low=1%, Medium=2%, High=3%]]></br>
+            <ru>[EN] <![CDATA[Monthly tax rate on your farm balance, added to the bill a little each day: Low=1%, Medium=2%, High=3%]]></ru>
+            <da><![CDATA[Månedlig skattesats på din gårds saldo, lagt lidt til regningen hver dag: Lav=1 %, Mellem=2 %, Høj=3 %]]></da>
         </text>
         <text name="tm_taxrate_1"><en><![CDATA[Low (1%)]]></en><de><![CDATA[Niedrig (1%)]]></de><fr><![CDATA[Faible (1%)]]></fr><es><![CDATA[Baja (1%)]]></es><it><![CDATA[Bassa (1%)]]></it><pl><![CDATA[Niska (1%)]]></pl><uk><![CDATA[Низька (1%)]]></uk>
             <cz>[EN] <![CDATA[Low (1%)]]></cz>
@@ -421,132 +421,132 @@ Funkcje:
             <en><![CDATA[This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></en>
             <de><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></de>
             <fr><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></fr>
             <pl><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></pl>
             <es><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></es>
             <it><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></it>
             <cz><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></cz>
             <br><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></br>
             <uk><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></uk>
             <ru><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></ru>
             <da><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></da>
             <ct><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></ct>
             <ea><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></ea>
             <fc><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></fc>
             <fi><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></fi>
             <hu><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></hu>
             <id><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></id>
             <jp><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></jp>
             <kr><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></kr>
             <nl><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></nl>
             <no><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></no>
             <pt><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></pt>
             <ro><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></ro>
             <sv><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></sv>
             <tr><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></tr>
             <vi><![CDATA[[EN] This pause page is your tax posture glance.
 See whether tax is on, how much has built up this year, what March might cost, and roughly what share of your current balance that is.
 Countdown tells you whether you are heading toward an advisory or a payment month. Companion ledger totals are bookkeeping other mods record here. They are not a full expense browser, and Esc does not move that money.
-Daily rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
+Monthly rate and March rate are different settings. Settings changes them; this page only shows the consequence. Min balance is why some days add nothing to the bill.
 Esc never pays tax from this page. Open the Tax HUD or Settings if you want the same story elsewhere.]]></vi>
         </text>
 
@@ -927,32 +927,32 @@ Esc never pays tax from this page. Open the Tax HUD or Settings if you want the 
             <vi><![CDATA[[EN] Tax posture glance: on/off, bill, March, balance share, countdown, lifetime paid, ledger summary.]]></vi>
         </text>
         <text name="tax_rf_pda_hint_rates">
-            <en><![CDATA[Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></en>
-            <de><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></de>
-            <fr><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fr>
-            <pl><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></pl>
-            <es><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></es>
-            <it><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></it>
-            <cz><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></cz>
-            <br><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></br>
-            <uk><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></uk>
-            <ru><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ru>
-            <da><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></da>
-            <ct><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ct>
-            <ea><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ea>
-            <fc><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fc>
-            <fi><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fi>
-            <hu><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></hu>
-            <id><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></id>
-            <jp><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></jp>
-            <kr><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></kr>
-            <nl><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></nl>
-            <no><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></no>
-            <pt><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></pt>
-            <ro><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ro>
-            <sv><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></sv>
-            <tr><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></tr>
-            <vi><![CDATA[[EN] Daily rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></vi>
+            <en><![CDATA[Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></en>
+            <de><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></de>
+            <fr><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fr>
+            <pl><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></pl>
+            <es><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></es>
+            <it><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></it>
+            <cz><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></cz>
+            <br><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></br>
+            <uk><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></uk>
+            <ru><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ru>
+            <da><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></da>
+            <ct><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ct>
+            <ea><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ea>
+            <fc><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fc>
+            <fi><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></fi>
+            <hu><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></hu>
+            <id><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></id>
+            <jp><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></jp>
+            <kr><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></kr>
+            <nl><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></nl>
+            <no><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></no>
+            <pt><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></pt>
+            <ro><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></ro>
+            <sv><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></sv>
+            <tr><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></tr>
+            <vi><![CDATA[[EN] Monthly rate: %s (%.0f%%) · March rate: %.0f%% · Min balance: %s]]></vi>
         </text>
         <text name="tax_rf_pda_lbl_min_balance">
             <en><![CDATA[Min balance]]></en>
@@ -1011,32 +1011,32 @@ Esc never pays tax from this page. Open the Tax HUD or Settings if you want the 
             <vi><![CDATA[[EN] March rate]]></vi>
         </text>
         <text name="tax_rf_pda_lbl_daily_rate">
-            <en><![CDATA[Daily rate]]></en>
-            <de><![CDATA[[EN] Daily rate]]></de>
-            <fr><![CDATA[[EN] Daily rate]]></fr>
-            <pl><![CDATA[[EN] Daily rate]]></pl>
-            <es><![CDATA[[EN] Daily rate]]></es>
-            <it><![CDATA[[EN] Daily rate]]></it>
-            <cz><![CDATA[[EN] Daily rate]]></cz>
-            <br><![CDATA[[EN] Daily rate]]></br>
-            <uk><![CDATA[[EN] Daily rate]]></uk>
-            <ru><![CDATA[[EN] Daily rate]]></ru>
-            <da><![CDATA[[EN] Daily rate]]></da>
-            <ct><![CDATA[[EN] Daily rate]]></ct>
-            <ea><![CDATA[[EN] Daily rate]]></ea>
-            <fc><![CDATA[[EN] Daily rate]]></fc>
-            <fi><![CDATA[[EN] Daily rate]]></fi>
-            <hu><![CDATA[[EN] Daily rate]]></hu>
-            <id><![CDATA[[EN] Daily rate]]></id>
-            <jp><![CDATA[[EN] Daily rate]]></jp>
-            <kr><![CDATA[[EN] Daily rate]]></kr>
-            <nl><![CDATA[[EN] Daily rate]]></nl>
-            <no><![CDATA[[EN] Daily rate]]></no>
-            <pt><![CDATA[[EN] Daily rate]]></pt>
-            <ro><![CDATA[[EN] Daily rate]]></ro>
-            <sv><![CDATA[[EN] Daily rate]]></sv>
-            <tr><![CDATA[[EN] Daily rate]]></tr>
-            <vi><![CDATA[[EN] Daily rate]]></vi>
+            <en><![CDATA[Monthly rate]]></en>
+            <de><![CDATA[[EN] Monthly rate]]></de>
+            <fr><![CDATA[[EN] Monthly rate]]></fr>
+            <pl><![CDATA[[EN] Monthly rate]]></pl>
+            <es><![CDATA[[EN] Monthly rate]]></es>
+            <it><![CDATA[[EN] Monthly rate]]></it>
+            <cz><![CDATA[[EN] Monthly rate]]></cz>
+            <br><![CDATA[[EN] Monthly rate]]></br>
+            <uk><![CDATA[[EN] Monthly rate]]></uk>
+            <ru><![CDATA[[EN] Monthly rate]]></ru>
+            <da><![CDATA[[EN] Monthly rate]]></da>
+            <ct><![CDATA[[EN] Monthly rate]]></ct>
+            <ea><![CDATA[[EN] Monthly rate]]></ea>
+            <fc><![CDATA[[EN] Monthly rate]]></fc>
+            <fi><![CDATA[[EN] Monthly rate]]></fi>
+            <hu><![CDATA[[EN] Monthly rate]]></hu>
+            <id><![CDATA[[EN] Monthly rate]]></id>
+            <jp><![CDATA[[EN] Monthly rate]]></jp>
+            <kr><![CDATA[[EN] Monthly rate]]></kr>
+            <nl><![CDATA[[EN] Monthly rate]]></nl>
+            <no><![CDATA[[EN] Monthly rate]]></no>
+            <pt><![CDATA[[EN] Monthly rate]]></pt>
+            <ro><![CDATA[[EN] Monthly rate]]></ro>
+            <sv><![CDATA[[EN] Monthly rate]]></sv>
+            <tr><![CDATA[[EN] Monthly rate]]></tr>
+            <vi><![CDATA[[EN] Monthly rate]]></vi>
         </text>
         <text name="tax_rf_pda_lbl_days">
             <en><![CDATA[Days taxed]]></en>

@@ -39,7 +39,7 @@ Your minimum balance is always protected — if the tax payment would drop you b
 - **Annual tax cycle** — accumulates daily, paid once in March
 - **December advisory** — estimated bill, % of balance, and accumulated total shown in advance
 - **Configurable annual tax rate** — Low (2%), Medium (5%), or High (10%)
-- **Transaction tax rate** — separate Low (1%), Medium (2%), or High (3%) rate on daily income that feeds the accumulator
+- **Monthly tax rate**: Low (1%), Medium (2%), or High (3%) of your farm balance a month, added to the yearly bill a little each day
 - **Minimum balance protection** — payment is skipped if your balance is too low
 - **HUD overlay** — always-visible panel showing current rate, annual accumulated, estimated March payment, and a countdown to the next tax event
 - **In-game notifications** for payment and advisory events
@@ -55,7 +55,7 @@ The Tax HUD shows at a glance:
 | Row | Description |
 |-----|-------------|
 | TAX MOD | Status (ON / OFF) |
-| Rate | Current transaction rate and annual rate |
+| Rate | Monthly rate and annual rate |
 | Min balance | Your protected floor |
 | Annual accumulated | Tax built up so far this year |
 | Est. March payment | Projected bill (accumulated × annual rate) in orange |
@@ -90,7 +90,7 @@ Type `tax` in the developer console (`~` key) for the full list.
 | `tax` | Show all commands |
 | `taxStatus` | Show current settings and statistics |
 | `taxEnable` / `taxDisable` | Toggle tax system |
-| `taxRate low\|medium\|high` | Set transaction tax rate |
+| `taxRate low\|medium\|high` | Set monthly tax rate |
 | `taxAnnualRate low\|medium\|high\|[0.01-0.30]` | Set annual tax rate (e.g. `taxAnnualRate 0.08` for 8%) |
 | `taxMinimum [amount]` | Set minimum balance threshold |
 | `taxStatistics` | Show running tax statistics |

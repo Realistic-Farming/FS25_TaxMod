@@ -527,7 +527,7 @@ function TaxHUD:drawPanel()
     -- ── Rate | Return% ────────────────────────────────────
     local TAX_RATE_VALUES = { low = 0.01, medium = 0.02, high = 0.03 }
     local rateVal = (TAX_RATE_VALUES[settings.taxRate] or 0.02) * 100
-    local rateLabel = string.format("Rate: %s (%.0f%%)", settings.taxRate, rateVal)
+    local rateLabel = string.format("Rate: %s (%.0f%%/month)", settings.taxRate, rateVal)
 
     setTextAlignment(RenderText.ALIGN_LEFT)
     setTextColor(self.COLORS.RATE[1], self.COLORS.RATE[2], self.COLORS.RATE[3], self.COLORS.RATE[4])
