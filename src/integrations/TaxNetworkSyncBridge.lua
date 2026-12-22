@@ -140,7 +140,7 @@ local function notifyOwnFarm(tm, ownId, ft)
         local delta = acc - seen.acc
         if hud ~= nil then
             local env = g_currentMission.environment
-            hud:recordTax(delta, env and env.currentDay or 0, env and env.currentMonth or 0, false)
+            hud:recordTax(delta, env and env.currentDay or 0, (tm.getCalendarMonth and tm.getCalendarMonth()) or 0, false)
         end
         if showNotification then
             g_currentMission:addIngameNotification({1.0, 0.5, 0.0, 1.0},

@@ -112,8 +112,8 @@ MUTATIONS = [
     "        arr[#arr + 1] = tonumber(fl.creditTotal) or 0\n        arr[#arr + 1] = tonumber(fl.debitTotal) or 0\n", 1)],
   "the ledger totals ride as fractions (Float32) (R1, I1)"),
  ("M19-hud-concatenates", HUD,
-  [("    renderText(x + w, cy - tsNormal, tsNormal, TaxHUD.formatAnnualRate(taxMod.settings.annualTaxRate)) -- Display annual rate\n",
-    "    renderText(x + w, cy - tsNormal, tsNormal, \"Annual Rate: \" .. (taxMod.settings.annualTaxRate * 100) .. \"%\") -- Display annual rate\n", 1)],
+  [("    renderText(x + w, cy - tsNormal, tsNormal, TaxHUD.formatAnnualRate(annualRate)) -- Display annual rate\n",
+    "    renderText(x + w, cy - tsNormal, tsNormal, \"Annual Rate: \" .. (annualRate * 100) .. \"%\") -- Display annual rate\n", 1)],
   "the HUD prints the raw rate again: 10.0% and 5.0000000745058% (U1)"),
 ]
 

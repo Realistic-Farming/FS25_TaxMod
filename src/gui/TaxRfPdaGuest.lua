@@ -268,7 +268,10 @@ function TaxRfPdaGuest.onShow(container, lightOnly)
     local accum = tonumber(stats.taxesAccumulatedAnnual) or 0
     setText(findDescendant(container, "rfFwLine2"), labeled(tr("tax_rf_pda_lbl_accum", "Accumulated bill"), formatMoney(accum)))
 
-    local annualRate = tonumber(settings.annualTaxRate) or 0.05
+    -- The rates as the charge uses them (Economy dial applied); raw settings only when the
+    -- tax manager has no getters.
+    local annualRate = (type(tax.getAnnualTaxRate) == "function" and tonumber(tax.getAnnualTaxRate()))
+        or tonumber(settings.annualTaxRate) or 0.05
     local projected = math.floor(accum * annualRate)
     setText(findDescendant(container, "rfFwLine3"), labeled(tr("tax_rf_pda_lbl_projected", "Projected March payment"), formatMoney(projected)))
 
@@ -282,17 +285,19 @@ function TaxRfPdaGuest.onShow(container, lightOnly)
     local pct = balance > 0 and math.floor((projected / balance) * 100) or 0
     setText(findDescendant(container, "rfFwLine4"), labeled(tr("tax_rf_pda_lbl_pct", "Percent of balance"), string.format("%d%%", pct)))
 
-    local env = g_currentMission and g_currentMission.environment
-    local currentMonth = env and env.currentMonth or 1
+    local currentMonth = type(tax.getCalendarMonth) == "function" and tax.getCalendarMonth() or nil
     local advisoryMonth = stats.taxAdvisoryMonth or 12
     local returnMonth = stats.taxReturnMonth or 3
-    local mToAdvisory = monthsUntil(advisoryMonth, currentMonth)
-    local mToPayment = monthsUntil(returnMonth, currentMonth)
     local nextLine
-    if mToPayment <= mToAdvisory then
+    if currentMonth == nil then
+        -- Month unknown (no month map): show a dash, never a count from a guessed month.
+        nextLine = labeled(tr("tax_rf_pda_next_pay", "Next: Tax payment"), "-")
+    elseif monthsUntil(returnMonth, currentMonth) <= monthsUntil(advisoryMonth, currentMonth) then
+        local mToPayment = monthsUntil(returnMonth, currentMonth)
         local when = mToPayment == 1 and tr("tax_rf_pda_next_month", "Next month!") or string.format("%d months", mToPayment)
         nextLine = labeled(tr("tax_rf_pda_next_pay", "Next: Tax payment"), when)
     else
+        local mToAdvisory = monthsUntil(advisoryMonth, currentMonth)
         local when = mToAdvisory == 1 and tr("tax_rf_pda_next_month", "Next month!") or string.format("%d months", mToAdvisory)
         nextLine = labeled(tr("tax_rf_pda_next_adv", "Next: Advisory"), when)
     end
@@ -326,10 +331,12 @@ function TaxRfPdaGuest.onShow(container, lightOnly)
 
     -- Hint: daily rate · March rate · min balance (distinct labels; never conflate).
     local rateKey = tostring(settings.taxRate or "medium")
-    local dailyPct = (TAX_RATE_VALUES[rateKey] or 0.02) * 100
-    local marchPct = annualRate * 100
+    local dailyRate = (type(tax.getTaxRate) == "function" and tonumber(tax.getTaxRate()))
+        or (TAX_RATE_VALUES[rateKey] or 0.02)
+    local dailyPct = math.floor(dailyRate * 1000 + 0.5) / 10
+    local marchPct = math.floor(annualRate * 1000 + 0.5) / 10
     local minBal = tonumber(settings.minimumBalance) or 0
-    local hint = string.format("%s: %s (%.0f%%) · %s: %.0f%% · %s: %s",
+    local hint = string.format("%s: %s (%g%%) · %s: %g%% · %s: %s",
         tr("tax_rf_pda_lbl_daily_rate", "Daily rate"), rateKey, dailyPct,
         tr("tax_rf_pda_lbl_annual_rate", "March rate"), marchPct,
         tr("tax_rf_pda_lbl_min_balance", "Min balance"), formatMoney(minBal))
