@@ -16,7 +16,7 @@ T.ok("F224 setup: real _periodMonth present", type(FS25TaxMod._periodMonth) == "
 -- minimum 1000. _spineScale is neutral (no SettingsHub), so the real rates are used.
 local mission = {
     environment = { currentYear = 1, currentPeriod = 1, currentDay = 1,
-        currentMonotonicDay = 1, currentDayInPeriod = 1, daysPerPeriod = 3, dayTime = 0,
+        currentMonotonicDay = 1, currentDayInPeriod = 1, daysPerPeriod = 1, dayTime = 0,
         daylight = { latitude = 0.5 } },  -- northern
     getFarmId   = function() return nil end,   -- dedicated: no local-farm notify/HUD path
     getIsServer = function() return true end,
