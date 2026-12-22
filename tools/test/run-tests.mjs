@@ -59,6 +59,11 @@ for (const tf of testFiles) {
   const deps = parseDeps(testSrc);
 
   const parts = [prelude];
+  // `--!text: NAME file` hands a shipped non-Lua file to the test as the string global NAME
+  // (the Lua state has no io library).
+  for (const [, name, file] of testSrc.matchAll(/^--!text:\s*(\w+)\s+(\S+)/gm)) {
+    parts.push(`${name} = [=====[\n${readFileSync(join(REPO_ROOT, file), "utf8")}]=====]`);
+  }
   for (const d of deps) {
     try {
       parts.push(`-- <<< ${d} >>>\n` + readFileSync(join(REPO_ROOT, d), "utf8"));

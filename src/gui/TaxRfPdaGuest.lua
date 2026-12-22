@@ -248,7 +248,7 @@ function TaxRfPdaGuest.onShow(container, lightOnly)
     restoreStatusBand(container)
     paintSide(container, "rf_pda_side_info_tax",
         "Tax posture: on/off, year bill, March estimate, balance share, countdown.\n"
-        .. "Daily rate and March rate differ. Esc never pays tax - use Tax HUD / Settings.")
+        .. "Monthly rate and March rate differ. Esc never pays tax - use Tax HUD / Settings.")
     setText(findDescendant(container, "rfFwStatusTitle"), "")
     setVis(findDescendant(container, "rfFwStatusTitle"), false)
 
@@ -324,13 +324,13 @@ function TaxRfPdaGuest.onShow(container, lightOnly)
     setText(findDescendant(container, "rfFwLine8"),
         labeled(tr("tax_rf_pda_lbl_days", "Days taxed"), tostring(daysTaxed)))
 
-    -- Hint: daily rate · March rate · min balance (distinct labels; never conflate).
+    -- Hint: monthly rate · March rate · min balance (distinct labels; never conflate).
     local rateKey = tostring(settings.taxRate or "medium")
     local dailyPct = (TAX_RATE_VALUES[rateKey] or 0.02) * 100
     local marchPct = annualRate * 100
     local minBal = tonumber(settings.minimumBalance) or 0
     local hint = string.format("%s: %s (%.0f%%) · %s: %.0f%% · %s: %s",
-        tr("tax_rf_pda_lbl_daily_rate", "Daily rate"), rateKey, dailyPct,
+        tr("tax_rf_pda_lbl_daily_rate", "Monthly rate"), rateKey, dailyPct,
         tr("tax_rf_pda_lbl_annual_rate", "March rate"), marchPct,
         tr("tax_rf_pda_lbl_min_balance", "Min balance"), formatMoney(minBal))
     setText(findDescendant(container, "rfFwHint"), hint)

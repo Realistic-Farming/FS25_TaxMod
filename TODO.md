@@ -68,3 +68,7 @@
 - [x] `main.lua`: `REFERENCE_DAYS_PER_PERIOD` (15), `LEVEL_PER_REFERENCE_DAY` (1/15), `getCalendarFactor`, `getDailyAccrualRate`; used by `applyDailyTax` and `getLoanTaxProjection`. The two older bars now set days per month to 1 so their numbers keep their meaning.
 - [~] Owed: in-game check; decision 1 on #75 (level), 3 (rate labels on the HUD, Esc page and console).
 - [ ] Known gaps: a save mid-year holds charges at the old scale until March; no catch-up for skipped days; cash parking around the daily sample.
+
+## 2026-12-22: the screens say the tax rate is per month (follow-up to #75)
+- [x] Labels in `TaxHUD.lua`, `TaxRfPdaGuest.lua`, `TaxGuideDialog.lua`, the console lines in `main.lua` and the texts in `modDesc.xml`.
+- [~] Owed: a look at the HUD and Esc page in game. With the Economy dial off Standard the rate lines still show the undialled number (#78).

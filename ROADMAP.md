@@ -76,3 +76,6 @@
 - [x] Days per month is read from the game's environment at the charge, not from Time Guard's cached copy. Without Time Guard nothing changes.
 - [x] Tests: `TX-A2-clock_contract_test.lua`, 25 rows; 5 fail on `development` and the file stops at the first missing hook. Battery `tools/test/mutate_tx_a2_clock.py`, 16 of 16.
 - [~] Not proved: in game. The yearly level and the HUD and Esc rate labels are open decisions on #75.
+
+## 2026-12-22: the screens say the tax rate is per month (follow-up to #75)
+- [x] The HUD, Esc page, console, settings tooltip, field guide and mod description state the 1%, 2% and 3% rate as a monthly rate, which is what a game month charges at any days per month. No number and no charge changes.
