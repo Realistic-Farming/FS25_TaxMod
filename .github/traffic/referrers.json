@@ -4516,5 +4516,22 @@
       "count": 3,
       "uniques": 3
     }
+  ],
+  "2026-12-23": [
+    {
+      "referrer": "github.com",
+      "count": 32,
+      "uniques": 25
+    },
+    {
+      "referrer": "Google",
+      "count": 9,
+      "uniques": 8
+    },
+    {
+      "referrer": "realisticfarming.com",
+      "count": 4,
+      "uniques": 4
+    }
   ]
 }
